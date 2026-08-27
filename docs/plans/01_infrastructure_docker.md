@@ -52,10 +52,10 @@ agentic-system/
 
 ## 3. Các Bước Triển Khai Chi Tiết (Atomic Steps)
 
-- [ ] **Bước 1.1**: Tạo file `.env.example` và `.env` lưu trữ các biến môi trường cấu hình cổng, user, password.
-- [ ] **Bước 1.2**: Viết file `docker-compose.yml` với đầy đủ 4 service, volumes, network và healthchecks.
-- [ ] **Bước 1.3**: Viết script `scripts/infra/check_services.py` sử dụng thư viện chuẩn Python (socket/requests) để kiểm tra trạng thái các port.
-- [ ] **Bước 1.4**: Chạy `docker compose up -d` và theo dõi quá trình container spin-up.
+- [x] **Bước 1.1**: Tạo file `.env.example` và `.env` lưu trữ các biến môi trường cấu hình cổng, user, password.
+- [x] **Bước 1.2**: Viết file `docker-compose.yml` với đầy đủ 4 service, volumes, network và healthchecks.
+- [x] **Bước 1.3**: Viết script `scripts/infra/check_services.py` sử dụng thư viện chuẩn Python (socket/requests) để kiểm tra trạng thái các port.
+- [x] **Bước 1.4**: Chạy `docker compose up -d` và theo dõi quá trình container spin-up.
 
 ---
 
