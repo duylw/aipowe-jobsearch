@@ -1,0 +1,65 @@
+# Project Progress & Context Snapshot (PROGRESS.md)
+
+Tài liệu này lưu trữ trạng thái hiện tại, các quyết định kiến trúc quan trọng và roadmap triển khai dự án **AI-Powered High-Scale Job Aggregator & Search Platform**.
+
+> [!TIP]
+> **Cách phục hồi ngữ cảnh cho phiên làm việc mới:**
+> Khi mở cửa sổ chat mới với AI Assistant, bạn chỉ cần gõ:
+> *"Đọc file PROGRESS.md và tiếp tục triển khai task tiếp theo."*
+> AI sẽ đọc toàn bộ snapshot này và nạp 100% ngữ cảnh ngay lập tức!
+
+---
+
+## 1. Trạng Thái Hiện Tại (Current State Snapshot)
+
+- **Giai đoạn hiện tại:** Khởi tạo tài liệu kiến trúc & Thiết lập hệ sinh thái Kế hoạch triển khai (Done).
+- **Module đang thực hiện:** Chuẩn bị khởi chạy **Module 01: Infrastructure & Docker Stack**.
+- **Bước tiếp theo:** Dựng `docker-compose.yml` (Postgres, Solr, Mongo, Redis), cấu hình healthchecks và viết test kiểm thử hạ tầng.
+- **Tiến độ tổng quan:** 0/8 Modules hoàn thành code | 8/8 Plans đã sẵn sàng.
+
+---
+
+## 2. Bảng Theo Dõi Tiến Độ Module (Roadmap Tracking Matrix)
+
+| Module | Tên Module & Tài Liệu Kế Hoạch | Trạng Thái | Test Coverage | Ngày Dự Kiến |
+| :---: | :--- | :---: | :---: | :---: |
+| **01** | [01_infrastructure_docker.md](file:///d:/Projects/agentic-system/docs/plans/01_infrastructure_docker.md) - Docker Multi-DB Stack | 🟡 Ready to Start | Docker Healthchecks | Ngày 1 |
+| **02** | [02_database_data_modeling.md](file:///d:/Projects/agentic-system/docs/plans/02_database_data_modeling.md) - Postgres 3NF, Mongo & 50k Seeder | ⚪ Pending | Pytest DB Tests | Ngày 1 |
+| **03** | [03_solr_search_engine.md](file:///d:/Projects/agentic-system/docs/plans/03_solr_search_engine.md) - Apache Solr Core & Faceted Index | ⚪ Pending | Solr Query Tests | Ngày 2 |
+| **04** | [04_backend_mvc_api.md](file:///d:/Projects/agentic-system/docs/plans/04_backend_mvc_api.md) - FastAPI Layered MVC Architecture | ⚪ Pending | Pytest API Unit Tests | Ngày 1 - 2 |
+| **05** | [05_caching_and_ingestion.md](file:///d:/Projects/agentic-system/docs/plans/05_caching_and_ingestion.md) - Redis Cache-Aside & Ingestion Pipeline | ⚪ Pending | Cache & Worker Tests | Ngày 2 |
+| **06** | [06_ai_hybrid_search_matching.md](file:///d:/Projects/agentic-system/docs/plans/06_ai_hybrid_search_matching.md) - Hybrid Search (BM25+Vector RRF) & AI Match | ⚪ Pending | Precision & LLM Tests | Ngày 2 |
+| **07** | [07_frontend_web_ui.md](file:///d:/Projects/agentic-system/docs/plans/07_frontend_web_ui.md) - Modern Responsive Web UI & AI Copilot | ⚪ Pending | DOM & E2E Tests | Ngày 3 |
+| **08** | [08_testing_ci_benchmarks.md](file:///d:/Projects/agentic-system/docs/plans/08_testing_ci_benchmarks.md) - Pytest >85%, Locust Benchmarks & CI | ⚪ Pending | >85% Suite & Locust | Ngày 3 |
+
+*Ký hiệu: 🟢 Hoàn thành (Done) | 🟡 Đang làm (In Progress / Ready) | ⚪ Chưa bắt đầu (Pending)*
+
+---
+
+## 3. Quyết Định Kiến Trúc Quan Trọng (Key Architectural Decisions)
+
+1. **Dockerized 100% Localhost:** Không phụ thuộc bất kỳ cloud service trả phí nào; toàn bộ PostgreSQL, Solr, Mongo, Redis chạy qua Docker Compose.
+2. **Apache Solr Inverted Index:** Core `job_listings`, sử dụng schema có dynamic fields, multi-valued fields cho `skills`, và string fields cho faceted search (`location_facet`, `company_facet`, `experience_level`).
+3. **Thuật toán Hybrid Search:** Kết hợp BM25 (Solr) và Dense Vector Similarity thông qua **Reciprocal Rank Fusion (RRF)** với hằng số $k = 60$:
+   $$RRF\_Score(d) = \sum_{m \in M} \frac{1}{k + r_m(d)}$$
+4. **Chiến lược Cache-Aside (Redis):** 
+   - Hash key định dạng `search:hash(query+filters)`
+   - Time-to-Live (TTL): 300 giây (5 phút)
+   - Tự động invalidate khi có đợt ingest dữ liệu mới.
+5. **Cơ chế Seeding Dữ liệu Quy mô Lớn:**
+   - Script tạo **50,000 bài đăng tuyển dụng thực tế** (IT, AI, Fullstack, Frontend, Backend) được phân phối đều trên PostgreSQL, MongoDB và Solr Inverted Index.
+6. **Mục tiêu Hiệu Năng (SLO / Performance Targets):**
+   - Search Query p95 Latency: $< 35\text{ms}$
+   - Throughput dưới tải đồng thời (Locust): $\ge 400\text{ RPS}$
+   - Code Coverage toàn bộ tầng Service & Repository: $\ge 85\%$
+7. **Python Package & Environment Manager (`uv`):**
+   - Sử dụng **Astral `uv`** (Rust-based) thay thế hoàn toàn `pip`, `pip-tools`, `virtualenv`.
+   - Quản lý dependencies qua `pyproject.toml` và `uv.lock` với tốc độ cài đặt và resolution nhanh gấp 10-100x.
+   - Toàn bộ lệnh thực thi script, server, tests đều qua `uv run` (`uv run pytest`, `uv run uvicorn`).
+
+---
+
+## 4. Nhật Ký Thay Đổi & Checkpoint (Changelog & Milestones)
+
+- **[2026-08-27]**: Khởi tạo repository, thiết lập `AGENTS.md`, `PROGRESS.md`, và trọn bộ 8 file kế hoạch triển khai chi tiết (`docs/plans/*.md`).
+- **[2026-08-27]**: Chuẩn hóa công cụ quản lý package sang **Astral `uv`** cho toàn bộ backend, testing và CI workflows.
