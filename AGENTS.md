@@ -15,6 +15,7 @@ agentic-system/
 ├── HOW_TO_USE_AI_PAIR_PROGRAMMER.md        # Cẩm nang quy trình tương tác với AI
 ├── PROJECT_IDEA_FULLSTACK_AI.md             # Đề bài, tầm nhìn dự án & mục tiêu CV
 ├── docs/
+│   ├── ARCHITECTURE_AND_DECISIONS.md        # [QUAN TRỌNG] Nền tảng kiến trúc, lý do chọn stack & trade-offs
 │   └── plans/                               # Kế hoạch triển khai chi tiết & Test plan từng module
 │       ├── 01_infrastructure_docker.md
 │       ├── 02_database_data_modeling.md

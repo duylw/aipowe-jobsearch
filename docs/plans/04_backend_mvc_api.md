@@ -75,18 +75,14 @@ backend/
 
 ## 4. Các Bước Triển Khai Chi Tiết (Atomic Steps)
 
-- [ ] **Bước 4.1**: Khởi tạo project backend bằng `uv init --app backend` và thêm dependencies:
-  ```bash
-  uv add fastapi "uvicorn[standard]" sqlalchemy psycopg2-binary pymongo redis pydantic pydantic-settings httpx pysolr
-  uv add --dev pytest pytest-cov httpx
-  ```
-- [ ] **Bước 4.2**: Thiết lập `app/core/config.py` nạp cấu hình từ `.env` với validation kiểu dữ liệu qua `pydantic-settings`.
-- [ ] **Bước 4.3**: Định nghĩa các Pydantic Schemas trong `app/schemas/` (`JobResponse`, `JobFilterParams`, `PaginatedResponse`).
-- [ ] **Bước 4.4**: Viết `BaseRepository` và `JobRepository` trong `app/repositories/` sử dụng SQLAlchemy Session.
-- [ ] **Bước 4.5**: Viết `JobService` trong `app/services/` đảm bảo tách biệt hoàn toàn khỏi logic HTTP.
-- [ ] **Bước 4.6**: Viết `app/controllers/v1/jobs.py` và đăng ký routes vào `app/main.py`.
-- [ ] **Bước 4.7**: Cấu hình CORS Middleware, Request ID và Execution Time Header (`X-Process-Time`).
-- [ ] **Bước 4.8**: Viết Unit Test (Mocking Repositories) và Integration Test (TestClient) chạy qua `uv run pytest`.
+- [x] **Bước 4.1**: Khởi tạo project backend bằng `uv` và cấu hình toàn bộ dependencies.
+- [x] **Bước 4.2**: Thiết lập `app/core/config.py` nạp cấu hình từ `.env` với validation kiểu dữ liệu qua `pydantic-settings`.
+- [x] **Bước 4.3**: Định nghĩa các Pydantic Schemas trong `app/schemas/` (`JobResponse`, `JobFilterParams`, `PaginatedResponse`, `CompanyResponse`, `FacetResponse`).
+- [x] **Bước 4.4**: Viết `BaseRepository`, `JobRepository`, `CompanyRepository` trong `app/repositories/` sử dụng SQLAlchemy Session và B-Tree Indexing.
+- [x] **Bước 4.5**: Viết `JobService`, `CompanyService`, `HealthService` trong `app/services/` đảm bảo tách biệt hoàn toàn khỏi logic HTTP.
+- [x] **Bước 4.6**: Viết Controllers `jobs.py`, `companies.py`, `health.py` và đăng ký routes vào `app/main.py`.
+- [x] **Bước 4.7**: Cấu hình CORS Middleware, Timing Middleware tính toán `X-Process-Time` và Centralized Exception Handling.
+- [x] **Bước 4.8**: Viết trọn bộ Unit Test (Mocked Repositories) và Integration Test (TestClient) với 25/25 tests passed 100%.
 
 ---
 

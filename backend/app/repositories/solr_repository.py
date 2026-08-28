@@ -151,7 +151,7 @@ class SolrRepository:
 
     def get_suggestions(self, prefix: str, limit: int = 5) -> List[str]:
         """Provides auto-complete title suggestions based on keyword prefix."""
-        clean_prefix = prefix.strip().replace('"', '\\"')
+        clean_prefix = prefix.strip().lower().replace('"', '\\"')
         res = self.client.query(
             q=f"title:{clean_prefix}*",
             rows=limit,
@@ -159,4 +159,10 @@ class SolrRepository:
             def_type="lucene"
         )
         docs = res.get("response", {}).get("docs", [])
-        return [d["title"] for d in docs if "title" in d]
+        results = []
+        for d in docs:
+            if "title" in d:
+                t = d["title"][0] if isinstance(d["title"], list) else d["title"]
+                if t and t not in results:
+                    results.append(t)
+        return results
