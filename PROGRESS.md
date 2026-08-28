@@ -12,10 +12,10 @@ Tài liệu này lưu trữ trạng thái hiện tại, các quyết định ki�
 
 ## 1. Trạng Thái Hiện Tại (Current State Snapshot)
 
-- **Giai đoạn hiện tại:** Đã hoàn thành **Module 05: Caching (Redis Cache-Aside) & Ingestion Pipeline**.
+- **Giai đoạn hiện tại:** Đã hoàn thành **Module 05b: GitHub Actions CI/CD Automated Workflow Pipeline**.
 - **Module đang thực hiện:** Chuẩn bị khởi chạy **Module 06: AI Hybrid Search (BM25 + Dense Vectors RRF) & AI Resume Matcher**.
 - **Bước tiếp theo:** Tích hợp mô hình sinh Vector Embedding (`sentence-transformers/all-MiniLM-L6-v2`), xây dựng thuật toán **Reciprocal Rank Fusion ($k=60$)** kết hợp Solr BM25 và Vector Similarity, và AI Resume Matcher Service.
-- **Tiến độ tổng quan:** 5/8 Modules hoàn thành (100% Tests Pass - 28/28 Pytest) | 8/8 Plans đã sẵn sàng.
+- **Tiến độ tổng quan:** 6/9 Modules hoàn thành (100% Tests Pass - 28/28 Pytest, Coverage 85.67%) | 9/9 Plans đã sẵn sàng.
 
 ---
 
@@ -28,6 +28,7 @@ Tài liệu này lưu trữ trạng thái hiện tại, các quyết định ki�
 | **03** | [03_solr_search_engine.md](file:///d:/Projects/agentic-system/docs/plans/03_solr_search_engine.md) - Apache Solr Core & Faceted Index | 🟢 Done | Solr Latency Benchmark (6/6 Pass, p95: 23ms) | Ngày 2 |
 | **04** | [04_backend_mvc_api.md](file:///d:/Projects/agentic-system/docs/plans/04_backend_mvc_api.md) - FastAPI Layered MVC Architecture | 🟢 Done | Unit & Integration Tests (25/25 Pass) | Ngày 1 - 2 |
 | **05** | [05_caching_and_ingestion.md](file:///d:/Projects/agentic-system/docs/plans/05_caching_and_ingestion.md) - Redis Cache-Aside & Ingestion Pipeline | 🟢 Done | Cache & Ingestion Tests (28/28 Pass) | Ngày 2 |
+| **05b** | [05b_github_actions_ci.md](file:///d:/Projects/agentic-system/docs/plans/05b_github_actions_ci.md) - GitHub Actions CI Pipeline & Multi-DB Automation | 🟢 Done | 28/28 Pass (Coverage 85.67%) | Ngày 2 |
 | **06** | [06_ai_hybrid_search_matching.md](file:///d:/Projects/agentic-system/docs/plans/06_ai_hybrid_search_matching.md) - Hybrid Search (BM25+Vector RRF) & AI Match | 🟡 Ready to Start | Precision & LLM Tests | Ngày 2 |
 | **07** | [07_frontend_web_ui.md](file:///d:/Projects/agentic-system/docs/plans/07_frontend_web_ui.md) - Modern Responsive Web UI & AI Copilot | ⚪ Pending | DOM & E2E Tests | Ngày 3 |
 | **08** | [08_testing_ci_benchmarks.md](file:///d:/Projects/agentic-system/docs/plans/08_testing_ci_benchmarks.md) - Pytest >85%, Locust Benchmarks & CI | ⚪ Pending | >85% Suite & Locust | Ngày 3 |

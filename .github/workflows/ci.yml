@@ -1,0 +1,59 @@
+name: Continuous Integration (CI) Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-test:
+    name: Backend Multi-DB Tests & Code Coverage
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      # 1. Checkout codebase
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Setup Astral uv with caching
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          version: "latest"
+
+      # 3. Setup Python via uv
+      - name: Set up Python
+        run: uv python install 3.12
+
+      # 4. Start Multi-DB Docker Services (Postgres, Solr, Mongo, Redis)
+      - name: Launch Multi-DB Docker Services
+        run: |
+          docker compose up -d --wait
+          docker ps
+
+      # 5. Wait for Services & Bootstrap Solr Schema & Seed Data
+      - name: Setup Solr Schema & Seed Test Data
+        run: |
+          uv run python scripts/infra/check_services.py
+          uv run python scripts/solr/setup_solr_schema.py
+          uv run python scripts/seeders/seed_all.py
+          uv run python scripts/solr/sync_pg_to_solr.py
+
+      # 6. Run Complete Pytest Suite with Coverage
+      - name: Execute Pytest Suite with Coverage
+        run: |
+          uv run pytest --cov=app --cov-report=term-missing --cov-report=xml -v
+
+      # 7. Upload Coverage Artifact
+      - name: Upload Test Coverage Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: backend/coverage.xml

@@ -22,6 +22,7 @@ agentic-system/
 │       ├── 03_solr_search_engine.md
 │       ├── 04_backend_mvc_api.md
 │       ├── 05_caching_and_ingestion.md
+│       ├── 05b_github_actions_ci.md
 │       ├── 06_ai_hybrid_search_matching.md
 │       ├── 07_frontend_web_ui.md
 │       └── 08_testing_ci_benchmarks.md
