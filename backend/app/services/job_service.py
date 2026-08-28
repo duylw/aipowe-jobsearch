@@ -1,9 +1,10 @@
 from uuid import UUID
-from datetime import datetime
-from typing import List, Optional, Dict, Any
+from datetime import datetime, timezone
+from typing import List, Optional, Dict, Any, Tuple
 
 from app.repositories.job_repository import JobRepository
 from app.repositories.solr_repository import SolrRepository
+from app.services.cache_service import CacheService
 from app.schemas.job import (
     JobFilterParams,
     JobCreate,
@@ -18,32 +19,59 @@ from app.core.exceptions import EntityNotFoundError
 
 class JobService:
     """
-    Business Logic Service for Job Listings, handling search routing (Solr vs PostgreSQL),
-    data normalization, entity validation, and cache synchronization.
+    Business Logic Service for Job Listings, integrating Redis Cache-Aside,
+    Solr eDisMax search routing, PostgreSQL fallback, and Cache Invalidation.
     """
 
     def __init__(
         self,
         job_repository: JobRepository,
         solr_repository: Optional[SolrRepository] = None,
+        cache_service: Optional[CacheService] = None,
     ):
         self.job_repo = job_repository
         self.solr_repo = solr_repository
+        self.cache_service = cache_service
 
-    def get_job_detail(self, job_id: UUID) -> JobDetailResponse:
+    def get_job_detail(self, job_id: UUID) -> Tuple[JobDetailResponse, str]:
         """
-        Fetch full job details with 3NF relations from PostgreSQL.
+        Fetch full job details with Redis Cache-Aside.
+        Returns a tuple of (JobDetailResponse, "HIT" | "MISS").
         """
+        cache_key = self.cache_service.generate_job_detail_key(job_id) if self.cache_service else None
+
+        if self.cache_service and cache_key:
+            cached_val = self.cache_service.get(cache_key)
+            if cached_val:
+                return JobDetailResponse.model_validate(cached_val), "HIT"
+
         job = self.job_repo.get_by_id_with_relations(job_id)
         if not job:
             raise EntityNotFoundError(entity_name="JobListing", entity_id=job_id)
-        return JobDetailResponse.model_validate(job)
 
-    def list_jobs(self, params: JobFilterParams) -> PaginatedResponse[JobSummaryResponse]:
+        response_dto = JobDetailResponse.model_validate(job)
+
+        if self.cache_service and cache_key:
+            self.cache_service.set(cache_key, response_dto.model_dump(), ttl=300)
+
+        return response_dto, "MISS"
+
+    def list_jobs(self, params: JobFilterParams) -> Tuple[PaginatedResponse[JobSummaryResponse], str]:
         """
-        Search and filter jobs. Routes to Apache Solr for full-text / faceted queries,
-        or PostgreSQL with B-Tree indexes as fallback.
+        Search and filter jobs with Redis Cache-Aside.
+        Returns a tuple of (PaginatedResponse, "HIT" | "MISS").
         """
+        cache_key = (
+            self.cache_service.generate_search_key(params.model_dump())
+            if self.cache_service
+            else None
+        )
+
+        if self.cache_service and cache_key:
+            cached_data = self.cache_service.get(cache_key)
+            if cached_data:
+                return PaginatedResponse[JobSummaryResponse].model_validate(cached_data), "HIT"
+
         # If query is provided and Solr is available, use Solr Inverted Index
         if self.solr_repo and (params.query or params.include_facets):
             try:
@@ -88,7 +116,7 @@ class JobService:
                     posted_dt = (
                         datetime.fromisoformat(d["posted_at"].replace("Z", "+00:00"))
                         if isinstance(d.get("posted_at"), str)
-                        else (d.get("posted_at") or datetime.utcnow())
+                        else (d.get("posted_at") or datetime.now(timezone.utc))
                     )
                     items.append(
                         JobSummaryResponse(
@@ -110,7 +138,7 @@ class JobService:
                         )
                     )
 
-                return PaginatedResponse(
+                result_response = PaginatedResponse(
                     status="success",
                     items=items,
                     pagination=PaginationMeta(
@@ -123,6 +151,11 @@ class JobService:
                     ),
                     facets=solr_res.get("facets"),
                 )
+
+                if self.cache_service and cache_key:
+                    self.cache_service.set(cache_key, result_response.model_dump(), ttl=300)
+
+                return result_response, "MISS"
             except Exception:
                 # Fallback to PostgreSQL on search engine failure
                 pass
@@ -151,7 +184,7 @@ class JobService:
             for job in db_items
         ]
 
-        return PaginatedResponse(
+        result_response = PaginatedResponse(
             status="success",
             items=items,
             pagination=PaginationMeta(
@@ -164,9 +197,15 @@ class JobService:
             ),
         )
 
+        if self.cache_service and cache_key:
+            self.cache_service.set(cache_key, result_response.model_dump(), ttl=300)
+
+        return result_response, "MISS"
+
     def create_job(self, job_in: JobCreate) -> JobDetailResponse:
         """
-        Creates a new job in PostgreSQL and immediately synchronizes to Solr Core.
+        Creates a new job in PostgreSQL, synchronizes to Solr Core,
+        and invalidates Redis cache keys.
         """
         job = self.job_repo.create_job(job_in)
 
@@ -202,24 +241,39 @@ class JobService:
             except Exception:
                 pass
 
+        # Invalidate Cache
+        if self.cache_service:
+            self.cache_service.invalidate_patterns(["search:jobs:*", "facets:*"])
+
         return JobDetailResponse.model_validate(job)
 
     def get_search_facets(self) -> SearchFacetResponse:
         """
-        Fetch active facet aggregation counts from Solr.
+        Fetch active facet aggregation counts from Redis cache or Solr.
         """
+        cache_key = self.cache_service.generate_facets_key() if self.cache_service else None
+        if self.cache_service and cache_key:
+            cached = self.cache_service.get(cache_key)
+            if cached:
+                return SearchFacetResponse.model_validate(cached)
+
         if not self.solr_repo:
             return SearchFacetResponse()
 
         raw_facets = self.solr_repo.get_faceted_aggregation(
             ["location_facet", "skills_facet", "experience_level", "category_facet"]
         )
-        return SearchFacetResponse(
+        response_dto = SearchFacetResponse(
             locations=raw_facets.get("location_facet", {}),
             skills=raw_facets.get("skills_facet", {}),
             experience_levels=raw_facets.get("experience_level", {}),
             categories=raw_facets.get("category_facet", {}),
         )
+
+        if self.cache_service and cache_key:
+            self.cache_service.set(cache_key, response_dto.model_dump(), ttl=300)
+
+        return response_dto
 
     def get_suggestions(self, prefix: str, limit: int = 5) -> List[str]:
         """

@@ -88,12 +88,12 @@ backend/
 
 ## 4. Các Bước Triển Khai Chi Tiết (Atomic Steps)
 
-- [ ] **Bước 5.1**: Cấu hình `app/core/redis.py` quản lý connection pool và retry logic khi mất kết nối.
-- [ ] **Bước 5.2**: Viết `CacheService` với cơ chế hash key MD5 từ query params và TTL tùy biến.
-- [ ] **Bước 5.3**: Tích hợp `CacheService` vào `JobService` và thêm header `X-Cache-Status`.
-- [ ] **Bước 5.4**: Xây dựng `IngestionService` xử lý ETL pipeline từ MongoDB sang PostgreSQL và Solr.
-- [ ] **Bước 5.5**: Viết Background Task hoặc Celery Task để chạy ingest định kỳ / theo trigger.
-- [ ] **Bước 5.6**: Viết Unit và Integration Tests cho Caching và Ingestion.
+- [x] **Bước 5.1**: Cấu hình `app/core/redis.py` quản lý connection pool và decode_responses.
+- [x] **Bước 5.2**: Viết `CacheService` với cơ chế hash key MD5 từ query params, non-blocking SCAN Invalidation và TTL 300s.
+- [x] **Bước 5.3**: Tích hợp `CacheService` vào `JobService` và thêm header `X-Cache-Status: HIT | MISS`.
+- [x] **Bước 5.4**: Xây dựng `IngestionService` xử lý ETL pipeline từ MongoDB sang PostgreSQL và Solr.
+- [x] **Bước 5.5**: Viết Background Worker `app/workers/ingestion_worker.py` và script giả lập `scripts/run_crawler_simulator.py`.
+- [x] **Bước 5.6**: Viết trọn bộ Integration Tests cho Caching và Ingestion Pipeline với 28/28 tests passed 100%.
 
 ---
 

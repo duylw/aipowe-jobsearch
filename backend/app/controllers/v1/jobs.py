@@ -1,6 +1,6 @@
 from uuid import UUID
 from typing import List, Optional
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query, Response, status
 
 from app.schemas.job import (
     JobFilterParams,
@@ -21,9 +21,10 @@ router = APIRouter(prefix="/jobs", tags=["Job Listings"])
     response_model=PaginatedResponse[JobSummaryResponse],
     status_code=status.HTTP_200_OK,
     summary="Search and Filter Job Listings",
-    description="Full-text keyword search via Apache Solr eDisMax with faceted filtering, or PostgreSQL fallback.",
+    description="Full-text keyword search via Apache Solr eDisMax with faceted filtering, or PostgreSQL fallback, backed by Redis Cache-Aside.",
 )
 def list_jobs(
+    response: Response,
     query: Optional[str] = Query(None, description="Search keyword (title, skills, description)"),
     location: Optional[str] = Query(None, description="Location name"),
     skills: Optional[List[str]] = Query(None, description="Skill filters"),
@@ -52,7 +53,9 @@ def list_jobs(
         page_size=page_size,
         include_facets=include_facets,
     )
-    return service.list_jobs(params)
+    result, cache_status = service.list_jobs(params)
+    response.headers["X-Cache-Status"] = cache_status
+    return result
 
 
 @router.get(
@@ -90,9 +93,12 @@ def get_suggestions(
 )
 def get_job_detail(
     job_id: UUID,
+    response: Response,
     service: JobService = Depends(get_job_service),
 ) -> JobDetailResponse:
-    return service.get_job_detail(job_id=job_id)
+    job, cache_status = service.get_job_detail(job_id=job_id)
+    response.headers["X-Cache-Status"] = cache_status
+    return job
 
 
 @router.post(
@@ -100,7 +106,7 @@ def get_job_detail(
     response_model=JobDetailResponse,
     status_code=status.HTTP_201_CREATED,
     summary="Create New Job Listing",
-    description="Persists a new job listing to PostgreSQL and syncs immediately into Apache Solr.",
+    description="Persists a new job listing to PostgreSQL, syncs immediately into Apache Solr, and invalidates Redis cache.",
 )
 def create_job(
     payload: JobCreate,

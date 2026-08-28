@@ -36,9 +36,10 @@ def test_job_service_list_jobs_fallback_postgres():
     service = JobService(job_repository=mock_job_repo, solr_repository=None)
     params = JobFilterParams(page=1, page_size=10, min_salary=1500, include_facets=False)
 
-    result = service.list_jobs(params)
+    result, cache_status = service.list_jobs(params)
 
     assert result.status == "success"
+    assert cache_status in ["HIT", "MISS"]
     assert result.pagination.total == 100
     assert result.pagination.page == 1
     assert len(result.items) == 1
