@@ -4,6 +4,7 @@ from app.schemas.category import CategoryResponse
 from app.schemas.company import CompanyBase, CompanyCreate, CompanyResponse, CompanyDetailResponse
 from app.schemas.job import JobFilterParams, JobCreate, JobUpdate, JobSummaryResponse, JobDetailResponse
 from app.schemas.facet import FacetItem, FacetGroupResponse, SearchFacetResponse
+from app.schemas.hybrid_search import HybridSearchRequest, HybridJobItem, HybridSearchResponse
 
 __all__ = [
     "PaginationMeta",
@@ -25,4 +26,7 @@ __all__ = [
     "FacetItem",
     "FacetGroupResponse",
     "SearchFacetResponse",
+    "HybridSearchRequest",
+    "HybridJobItem",
+    "HybridSearchResponse",
 ]

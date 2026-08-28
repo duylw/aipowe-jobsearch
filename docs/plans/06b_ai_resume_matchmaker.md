@@ -1,5 +1,8 @@
 # Module 06b: AI Resume Matchmaker & LLM Recommendation Service
 
+> [!NOTE]
+> **Trạng thái:** ⏸️ **Tạm Hoãn (Deferred / Skipped)** theo yêu cầu người dùng. Kế hoạch, thiết kế và test plan đã được chuẩn bị đầy đủ 100%, sẵn sàng kích hoạt bất kỳ lúc nào khi cần quay lại triển khai tiếp.
+
 Tài liệu kế hoạch triển khai và kiểm thử chi tiết cho **Module 06b: Dịch Vụ Phân Tích CV & Đánh Giá Độ Phù Hợp Bằng LLM (Google Gemini 1.5 Flash / Local NLP Fallback)**.
 
 ---

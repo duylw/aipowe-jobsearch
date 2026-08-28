@@ -68,3 +68,11 @@ redis_data/
 
 # Locust
 benchmarks/report.html
+
+# AI Models Cache (HuggingFace / FastEmbed / Sentence-Transformers)
+models_cache/
+backend/models_cache/
+.models/
+backend/.models/
+*.onnx
+*.bin

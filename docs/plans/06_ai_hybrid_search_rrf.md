@@ -62,11 +62,11 @@ backend/
 
 ## 4. Các Bước Triển Khai Chi Tiết (Atomic Steps)
 
-- [ ] **Bước 6.1**: Cài đặt `sentence-transformers` / tạo `app/core/embeddings.py` với Singleton Embedder (`all-MiniLM-L6-v2`) và Safe Offline Fallback.
-- [ ] **Bước 6.2**: Định nghĩa Pydantic Schemas `HybridSearchRequest` và `HybridSearchResponse` trong `app/schemas/hybrid_search.py`.
-- [ ] **Bước 6.3**: Viết `HybridSearchService` thực hiện luồng Two-Stage: Solr Candidate Retrieval + Vector Cosine Scoring + RRF Math Fusion ($k=60$).
-- [ ] **Bước 6.4**: Tạo Controller `app/controllers/v1/hybrid_search.py` và đăng ký vào Master API Router.
-- [ ] **Bước 6.5**: Viết trọn bộ Unit Test và Integration Test kiểm thử độ chính xác ngữ nghĩa.
+- [x] **Bước 6.1**: Cài đặt `fastembed` / tạo `app/core/embeddings.py` với Singleton Embedder (`all-MiniLM-L6-v2`) lưu tại `backend/models_cache/` và Safe Offline Fallback.
+- [x] **Bước 6.2**: Định nghĩa Pydantic Schemas `HybridSearchRequest` và `HybridSearchResponse` trong `app/schemas/hybrid_search.py`.
+- [x] **Bước 6.3**: Viết `HybridSearchService` thực hiện luồng Two-Stage: Solr Candidate Retrieval + Vector Cosine Scoring + RRF Math Fusion ($k=60$).
+- [x] **Bước 6.4**: Tạo Controller `app/controllers/v1/hybrid_search.py` và đăng ký vào Master API Router.
+- [x] **Bước 6.5**: Viết trọn bộ Unit Test (`test_rrf_ranking.py`) và Integration Test (`test_hybrid_search.py`) với 32/32 tests passed 100%.
 
 ---
 

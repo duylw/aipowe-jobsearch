@@ -12,10 +12,11 @@ Tài liệu này lưu trữ trạng thái hiện tại, các quyết định ki�
 
 ## 1. Trạng Thái Hiện Tại (Current State Snapshot)
 
-- **Giai đoạn hiện tại:** Đã hoàn thành **Module 05b: GitHub Actions CI/CD Automated Workflow Pipeline**.
-- **Module đang thực hiện:** Chuẩn bị khởi chạy **Module 06: AI Hybrid Search (Solr BM25 + Dense Vectors via RRF $k=60$)**.
-- **Bước tiếp theo:** Tích hợp mô hình sinh Vector Embedding (`sentence-transformers/all-MiniLM-L6-v2`), xây dựng thuật toán Two-Stage Retrieval (Solr Candidates + Cosine Re-ranking + RRF Fusion $k=60$).
-- **Tiến độ tổng quan:** 6/10 Modules hoàn thành (100% Tests Pass - 28/28 Pytest, Coverage 85.67%) | 10/10 Plans đã sẵn sàng.
+- **Giai đoạn hiện tại:** Đã hoàn thành **Module 06: Two-Stage AI Hybrid Search (Solr BM25 + Vector RRF $k=60$)**.
+- **Module tạm hoãn:** **Module 06b: AI Resume Matchmaker** được đánh dấu ⏸️ **Deferred** (Sẵn sàng quay lại làm bất cứ lúc nào).
+- **Module đang thực hiện:** Chuẩn bị khởi chạy **Module 07: Modern Responsive Web UI & AI Search Experience**.
+- **Bước tiếp theo:** Xây dựng giao diện Web Responsive (HTML5 Semantic, Modern Vanilla CSS Tokens, Glassmorphism, Dark/Light Mode, Faceted Search Sidebar, Sub-20ms Search Auto-complete, và AI Hybrid Search Toggle).
+- **Tiến độ tổng quan:** 7/10 Modules hoàn thành (100% Tests Pass - 32/32 Pytest, Coverage 85.50%) | 10/10 Plans đã sẵn sàng.
 
 ---
 
@@ -29,10 +30,12 @@ Tài liệu này lưu trữ trạng thái hiện tại, các quyết định ki�
 | **04** | [04_backend_mvc_api.md](file:///d:/Projects/agentic-system/docs/plans/04_backend_mvc_api.md) - FastAPI Layered MVC Architecture | 🟢 Done | Unit & Integration Tests (25/25 Pass) | Ngày 1 - 2 |
 | **05** | [05_caching_and_ingestion.md](file:///d:/Projects/agentic-system/docs/plans/05_caching_and_ingestion.md) - Redis Cache-Aside & Ingestion Pipeline | 🟢 Done | Cache & Ingestion Tests (28/28 Pass) | Ngày 2 |
 | **05b** | [05b_github_actions_ci.md](file:///d:/Projects/agentic-system/docs/plans/05b_github_actions_ci.md) - GitHub Actions CI Pipeline & Multi-DB Automation | 🟢 Done | 28/28 Pass (Coverage 85.67%) | Ngày 2 |
-| **06** | [06_ai_hybrid_search_rrf.md](file:///d:/Projects/agentic-system/docs/plans/06_ai_hybrid_search_rrf.md) - Two-Stage Hybrid Search (Solr BM25 + Vector RRF) | 🟡 Ready to Start | RRF Precision Tests | Ngày 2 |
-| **06b** | [06b_ai_resume_matchmaker.md](file:///d:/Projects/agentic-system/docs/plans/06b_ai_resume_matchmaker.md) - AI Resume Matchmaker & LLM Reasoner | ⚪ Pending | LLM Matcher Tests | Ngày 2 |
-| **07** | [07_frontend_web_ui.md](file:///d:/Projects/agentic-system/docs/plans/07_frontend_web_ui.md) - Modern Responsive Web UI & AI Copilot | ⚪ Pending | DOM & E2E Tests | Ngày 3 |
+| **06** | [06_ai_hybrid_search_rrf.md](file:///d:/Projects/agentic-system/docs/plans/06_ai_hybrid_search_rrf.md) - Two-Stage Hybrid Search (Solr BM25 + Vector RRF) | 🟢 Done | 32/32 Pass (Coverage 85.50%) | Ngày 2 |
+| **06b** | [06b_ai_resume_matchmaker.md](file:///d:/Projects/agentic-system/docs/plans/06b_ai_resume_matchmaker.md) - AI Resume Matchmaker & LLM Reasoner | ⏸️ Deferred | LLM Matcher Tests (Tạm hoãn) | Ngày 2 |
+| **07** | [07_frontend_web_ui.md](file:///d:/Projects/agentic-system/docs/plans/07_frontend_web_ui.md) - Modern Responsive Web UI & Search Experience | 🟡 Ready to Start | DOM & UI Verification | Ngày 3 |
 | **08** | [08_testing_ci_benchmarks.md](file:///d:/Projects/agentic-system/docs/plans/08_testing_ci_benchmarks.md) - Pytest >85%, Locust Benchmarks & CI | ⚪ Pending | >85% Suite & Locust | Ngày 3 |
+
+*Ký hiệu: 🟢 Hoàn thành (Done) | 🟡 Đang làm / Sẵn sàng (Ready) | ⏸️ Tạm hoãn (Deferred) | ⚪ Chưa bắt đầu (Pending)*
 
 *Ký hiệu: 🟢 Hoàn thành (Done) | 🟡 Đang làm (In Progress / Ready) | ⚪ Chưa bắt đầu (Pending)*
 
