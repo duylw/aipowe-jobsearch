@@ -12,11 +12,11 @@ Tài liệu này lưu trữ trạng thái hiện tại, các quyết định ki�
 
 ## 1. Trạng Thái Hiện Tại (Current State Snapshot)
 
-- **Giai đoạn hiện tại:** Đã hoàn thành **Module 06: Two-Stage AI Hybrid Search (Solr BM25 + Vector RRF $k=60$)**.
+- **Giai đoạn hiện tại:** Đã hoàn thành **Module 07: Modern Responsive Frontend Web UI & Search Experience**.
 - **Module tạm hoãn:** **Module 06b: AI Resume Matchmaker** được đánh dấu ⏸️ **Deferred** (Sẵn sàng quay lại làm bất cứ lúc nào).
-- **Module đang thực hiện:** Chuẩn bị khởi chạy **Module 07: Modern Responsive Web UI & AI Search Experience**.
-- **Bước tiếp theo:** Xây dựng giao diện Web Responsive (HTML5 Semantic, Modern Vanilla CSS Tokens, Glassmorphism, Dark/Light Mode, Faceted Search Sidebar, Sub-20ms Search Auto-complete, và AI Hybrid Search Toggle).
-- **Tiến độ tổng quan:** 7/10 Modules hoàn thành (100% Tests Pass - 32/32 Pytest, Coverage 85.50%) | 10/10 Plans đã sẵn sàng.
+- **Module đang thực hiện:** Chuẩn bị khởi chạy **Module 08: Pytest Suite (>85%), CI/CD & Locust Load Benchmarking**.
+- **Bước tiếp theo:** Viết kịch bản Locust Load Testing (`benchmarks/locustfile.py`) để chứng minh hệ thống đạt $\ge 400\text{ RPS}$ và $p95\text{ Latency} < 35\text{ms}$ dưới tải 500 người dùng đồng thời, hoàn thiện tài liệu hướng dẫn và báo cáo hiệu năng.
+- **Tiến độ tổng quan:** 8/10 Modules hoàn thành (100% Tests Pass - 33/33 Pytest, Coverage 85.50%) | 10/10 Plans đã sẵn sàng.
 
 ---
 
@@ -32,8 +32,8 @@ Tài liệu này lưu trữ trạng thái hiện tại, các quyết định ki�
 | **05b** | [05b_github_actions_ci.md](file:///d:/Projects/agentic-system/docs/plans/05b_github_actions_ci.md) - GitHub Actions CI Pipeline & Multi-DB Automation | 🟢 Done | 28/28 Pass (Coverage 85.67%) | Ngày 2 |
 | **06** | [06_ai_hybrid_search_rrf.md](file:///d:/Projects/agentic-system/docs/plans/06_ai_hybrid_search_rrf.md) - Two-Stage Hybrid Search (Solr BM25 + Vector RRF) | 🟢 Done | 32/32 Pass (Coverage 85.50%) | Ngày 2 |
 | **06b** | [06b_ai_resume_matchmaker.md](file:///d:/Projects/agentic-system/docs/plans/06b_ai_resume_matchmaker.md) - AI Resume Matchmaker & LLM Reasoner | ⏸️ Deferred | LLM Matcher Tests (Tạm hoãn) | Ngày 2 |
-| **07** | [07_frontend_web_ui.md](file:///d:/Projects/agentic-system/docs/plans/07_frontend_web_ui.md) - Modern Responsive Web UI & Search Experience | 🟡 Ready to Start | DOM & UI Verification | Ngày 3 |
-| **08** | [08_testing_ci_benchmarks.md](file:///d:/Projects/agentic-system/docs/plans/08_testing_ci_benchmarks.md) - Pytest >85%, Locust Benchmarks & CI | ⚪ Pending | >85% Suite & Locust | Ngày 3 |
+| **07** | [07_frontend_web_ui.md](file:///d:/Projects/agentic-system/docs/plans/07_frontend_web_ui.md) - Modern Responsive Web UI & Search Experience | 🟢 Done | Web App Live at /ui (33/33 Tests Pass) | Ngày 3 |
+| **08** | [08_testing_ci_benchmarks.md](file:///d:/Projects/agentic-system/docs/plans/08_testing_ci_benchmarks.md) - Pytest >85%, Locust Benchmarks & CI | 🟡 Ready to Start | Locust & Stress Tests | Ngày 3 |
 
 *Ký hiệu: 🟢 Hoàn thành (Done) | 🟡 Đang làm / Sẵn sàng (Ready) | ⏸️ Tạm hoãn (Deferred) | ⚪ Chưa bắt đầu (Pending)*
 

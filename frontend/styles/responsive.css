@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Responsive Breakpoints & Mobile Drawer
+   ========================================================================== */
+
+/* Mobile Filter Toggle Trigger */
+.mobile-filter-btn {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+/* Tablet & Smaller (< 1024px) */
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .mobile-filter-btn {
+    display: inline-flex;
+  }
+
+  .filters-sidebar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 320px;
+    max-height: 100vh;
+    z-index: 200;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-lg);
+    border-radius: 0;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .filters-sidebar.drawer-open {
+    display: block;
+    animation: slideInDrawer 0.25s ease-out;
+  }
+
+  .drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 199;
+  }
+
+  .drawer-overlay.active {
+    display: block;
+  }
+
+  @keyframes slideInDrawer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* Mobile Devices (< 768px) */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0 1rem;
+  }
+
+  .navbar {
+    gap: 0.75rem;
+  }
+
+  .brand-logo {
+    font-size: 1.15rem;
+  }
+
+  .hero-section {
+    padding: 1.75rem 0 1rem;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .search-box {
+    flex-direction: column;
+    padding: 0.75rem;
+    gap: 0.75rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .btn-search {
+    width: 100%;
+  }
+
+  .search-mode-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .job-card {
+    padding: 1.15rem;
+  }
+
+  .job-card-header {
+    flex-direction: column;
+  }
+
+  .feed-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+  }
+}

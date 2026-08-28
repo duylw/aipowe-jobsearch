@@ -58,6 +58,24 @@ app.add_exception_handler(Exception, generic_exception_handler)
 app.include_router(api_v1_router, prefix=settings.API_V1_STR)
 
 
+import os
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse
+
+# 5. Serve Frontend UI Static Files if available
+FRONTEND_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    "frontend"
+)
+if os.path.exists(FRONTEND_DIR):
+    app.mount("/styles", StaticFiles(directory=os.path.join(FRONTEND_DIR, "styles")), name="styles")
+    app.mount("/scripts", StaticFiles(directory=os.path.join(FRONTEND_DIR, "scripts")), name="scripts")
+
+    @app.get("/ui", tags=["Web UI"], summary="Web Application UI")
+    def serve_frontend_ui():
+        return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+
+
 @app.get("/", tags=["Root"], summary="Root Health & Discovery")
 def root_endpoint():
     return {
@@ -65,6 +83,7 @@ def root_endpoint():
         "version": "1.0.0",
         "environment": settings.APP_ENV,
         "docs_url": "/docs",
+        "web_ui": "/ui",
         "api_v1": f"{settings.API_V1_STR}",
         "status": "online"
     }

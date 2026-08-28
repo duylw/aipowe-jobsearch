@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Powered Job Aggregator | High-Scale Solr & AI Hybrid Search</title>
+  <meta name="description" content="Nền tảng tìm kiếm và tổng hợp việc làm quy mô lớn 50,000+ tin tuyển dụng với Apache Solr Inverted Index, Redis Cache-Aside và AI Hybrid Search RRF.">
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Elements -->
+  <div class="bg-glow-orb bg-glow-1"></div>
+  <div class="bg-glow-orb bg-glow-2"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="app-container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="#" class="brand-logo" id="brand-logo-link">
+          <div class="logo-icon">J</div>
+          <div>JOB<span class="brand-gradient">AGGREGATOR</span></div>
+        </a>
+
+        <div class="header-right-tools">
+          <div class="system-status-pill" id="system-health-pill">
+            <span class="status-dot"></span>
+            <span>Multi-DB Stack: <b>Online</b></span>
+          </div>
+
+          <button class="btn-icon" id="theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Hero & Search Section -->
+  <section class="hero-section">
+    <div class="app-container">
+      <h1 class="hero-title">Khám Phá <span class="brand-gradient">50,000+</span> Cơ Hội Nghề Nghiệp IT</h1>
+
+      <!-- Search Box with Auto-Suggest & AI Mode Toggle -->
+      <div class="search-container">
+        <div class="search-box" id="search-box">
+          <input 
+            type="text" 
+            class="search-input" 
+            id="search-input" 
+            placeholder="Tìm kiếm theo vị trí, công nghệ, công ty..."
+            autocomplete="off"
+            aria-label="Search jobs"
+          >
+
+          <div class="search-actions-group">
+            <button class="search-mode-toggle" id="search-mode-toggle" title="Bật/Tắt AI Hybrid Search RRF">
+              AI Hybrid Search
+            </button>
+
+            <button class="btn-search" id="btn-search">Tìm Kiếm</button>
+          </div>
+        </div>
+
+        <!-- Auto-Suggest Dropdown Menu -->
+        <div class="suggestions-dropdown" id="suggestions-dropdown"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Layout: Sidebar Filters + Job Feed -->
+  <main class="app-container">
+    <!-- Mobile Filter Trigger -->
+    <button class="mobile-filter-btn" id="mobile-filter-btn">
+      Bộ lọc tìm kiếm
+    </button>
+
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <div class="main-layout">
+      <!-- Faceted Search Sidebar -->
+      <aside class="filters-sidebar glass-panel" id="filters-sidebar" aria-label="Job Filters">
+        <div class="filter-header-row">
+          <h2 class="filter-main-title">Bộ Lọc</h2>
+          <button class="btn-reset-filters" id="btn-reset-filters">Đặt lại</button>
+        </div>
+
+        <!-- Location Facets -->
+        <div class="filter-group">
+          <div class="filter-group-title">Địa Điểm</div>
+          <div class="filter-options-list" id="location-facets-list">
+            <!-- Dynamically populated from Solr Facets -->
+          </div>
+        </div>
+
+        <!-- Remote Only Checkbox -->
+        <div class="filter-group">
+          <div class="filter-group-title">Hình Thức</div>
+          <label class="filter-checkbox-label">
+            <div class="checkbox-left">
+              <input type="checkbox" class="filter-checkbox-input" id="filter-remote-only">
+              <span>Chỉ việc làm Remote</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Expected Minimum Salary Slider -->
+        <div class="filter-group">
+          <div class="filter-group-title">Mức Lương Tối Thiểu</div>
+          <div class="salary-slider-container">
+            <div class="salary-display">
+              <span style="color: var(--text-muted);">Mức lương:</span>
+              <span class="salary-val-highlight" id="salary-val-display">Tất cả</span>
+            </div>
+            <input 
+              type="range" 
+              class="range-slider-input" 
+              id="salary-range-slider" 
+              min="0" 
+              max="5000" 
+              step="250" 
+              value="0"
+              aria-label="Minimum Salary Slider"
+            >
+          </div>
+        </div>
+
+        <!-- Categories Facets -->
+        <div class="filter-group">
+          <div class="filter-group-title">Danh Mục</div>
+          <div class="filter-options-list" id="category-facets-list">
+            <!-- Dynamically populated from Solr Facets -->
+          </div>
+        </div>
+
+        <!-- Experience Level Facets -->
+        <div class="filter-group">
+          <div class="filter-group-title">Cấp Bậc</div>
+          <div class="filter-options-list" id="experience-facets-list">
+            <!-- Dynamically populated from Solr Facets -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Jobs Feed & Results Section -->
+      <section class="job-feed-section" aria-label="Job Listings Feed">
+        <!-- Feed Stats & Sorting Bar -->
+        <div class="feed-header" id="feed-stats-header">
+          <div class="feed-stats-left">
+            <span class="total-count-text">Đang tải dữ liệu...</span>
+          </div>
+
+          <select class="sort-select" id="sort-by-select" aria-label="Sort Jobs">
+            <option value="posted_at_desc">Mới nhất trước</option>
+            <option value="relevance">Độ liên quan</option>
+            <option value="salary_desc">Lương cao nhất</option>
+            <option value="salary_asc">Lương thấp nhất</option>
+          </select>
+        </div>
+
+        <!-- Dynamic Jobs Container -->
+        <div class="job-feed-list" id="job-feed-list"></div>
+
+        <!-- Dynamic Pagination Bar -->
+        <div class="pagination-container" id="pagination-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Job Detail Modal Dialog (HTML5 Semantic) -->
+  <dialog class="modal-dialog" id="job-detail-dialog" aria-labelledby="modal-job-title">
+    <div class="modal-content" id="modal-dynamic-content">
+      <!-- Injected via ModalController -->
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer>
+    <div class="app-container">
+      <p><b>AI-Powered High-Scale Job Aggregator & Search Platform</b></p>
+      <p style="margin-top: 0.25rem;">Built with FastAPI, Apache Solr Inverted Index, PostgreSQL (3NF), Redis Cache-Aside, MongoDB & AI Hybrid Search RRF.</p>
+    </div>
+  </footer>
+
+  <!-- Application Bootstrap -->
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

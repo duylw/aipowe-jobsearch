@@ -33,3 +33,10 @@ def test_health_check_endpoint():
     assert data["services"]["solr"]["status"] == "healthy"
     assert data["services"]["mongodb"]["status"] == "healthy"
     assert data["services"]["redis"]["status"] == "healthy"
+
+
+def test_ui_endpoint():
+    response = client.get("/ui")
+    assert response.status_code == 200
+    assert "AI-Powered Job Aggregator" in response.text
+    assert "<!DOCTYPE html>" in response.text
