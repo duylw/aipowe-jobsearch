@@ -46,13 +46,7 @@ export class SearchFilterController {
   }
 
   bindEvents() {
-    // 1. Debounced Search Input
-    const debouncedSearch = debounce(() => {
-      this.query = this.searchInput.value.trim();
-      this.page = 1;
-      this.notifyChange();
-    }, 300);
-
+    // 1. Auto-complete Suggestion on Typing (Does NOT trigger search automatically)
     const debouncedSuggest = debounce(async () => {
       const val = this.searchInput.value.trim();
       if (val.length >= 2 && !this.isHybridMode) {
@@ -61,13 +55,13 @@ export class SearchFilterController {
       } else {
         this.hideSuggestions();
       }
-    }, 200);
+    }, 150);
 
     this.searchInput.addEventListener('input', () => {
-      debouncedSearch();
       debouncedSuggest();
     });
 
+    // Trigger Search strictly on Enter key
     this.searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         this.hideSuggestions();
@@ -79,6 +73,7 @@ export class SearchFilterController {
       }
     });
 
+    // Trigger Search strictly on 'Tìm Kiếm' button click
     if (this.searchBtn) {
       this.searchBtn.addEventListener('click', () => {
         this.hideSuggestions();
