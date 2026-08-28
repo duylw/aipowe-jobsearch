@@ -51,8 +51,9 @@ def get_job_service(
 def get_hybrid_search_service(
     solr_repo: SolrRepository = Depends(get_solr_repository),
     embedder: EmbeddingClient = Depends(get_embedding_client_dep),
+    cache_service: CacheService = Depends(get_cache_service),
 ) -> HybridSearchService:
-    return HybridSearchService(solr_repository=solr_repo, embedding_client=embedder)
+    return HybridSearchService(solr_repository=solr_repo, embedding_client=embedder, cache_service=cache_service)
 
 
 def get_company_service(

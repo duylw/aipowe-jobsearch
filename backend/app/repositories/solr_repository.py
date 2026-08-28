@@ -47,10 +47,16 @@ class SolrRepository:
         fq_list: List[str] = ["is_active:true"]
 
         if filters:
-            # Location filter
+            # Location filter (supports list, comma-separated, or single string)
             if filters.get("location"):
                 loc = filters["location"]
-                fq_list.append(f'location_facet:"{loc}"')
+                if isinstance(loc, str) and "," in loc:
+                    loc = [x.strip() for x in loc.split(",") if x.strip()]
+                if isinstance(loc, list):
+                    loc_fq = " OR ".join([f'location_facet:"{l}"' for l in loc])
+                    fq_list.append(f"({loc_fq})")
+                else:
+                    fq_list.append(f'location_facet:"{loc}"')
 
             # Skills filter (supports list or single string)
             if filters.get("skills"):
@@ -58,15 +64,27 @@ class SolrRepository:
                 for sk in skills:
                     fq_list.append(f'skills_facet:"{sk}"')
 
-            # Experience level filter
+            # Experience level filter (supports list, comma-separated, or single string)
             if filters.get("experience_level"):
                 exp = filters["experience_level"]
-                fq_list.append(f'experience_level:"{exp}"')
+                if isinstance(exp, str) and "," in exp:
+                    exp = [x.strip() for x in exp.split(",") if x.strip()]
+                if isinstance(exp, list):
+                    exp_fq = " OR ".join([f'experience_level:"{e}"' for e in exp])
+                    fq_list.append(f"({exp_fq})")
+                else:
+                    fq_list.append(f'experience_level:"{exp}"')
 
-            # Category filter
+            # Category filter (supports list, comma-separated, or single string)
             if filters.get("category"):
                 cat = filters["category"]
-                fq_list.append(f'category_facet:"{cat}"')
+                if isinstance(cat, str) and "," in cat:
+                    cat = [x.strip() for x in cat.split(",") if x.strip()]
+                if isinstance(cat, list):
+                    cat_fq = " OR ".join([f'category_facet:"{c}"' for c in cat])
+                    fq_list.append(f"({cat_fq})")
+                else:
+                    fq_list.append(f'category_facet:"{cat}"')
 
             # Remote filter
             if filters.get("is_remote") is not None:

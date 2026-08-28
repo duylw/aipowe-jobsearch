@@ -62,9 +62,11 @@ export class ApiClient {
       throw new Error(`Hybrid search failed: ${response.statusText}`);
     }
 
+    const cacheStatus = response.headers.get('X-Cache-Status') || 'MISS';
     const data = await response.json();
     return {
       data,
+      cacheStatus,
       latencyMs: Math.round(latencyMs * 10) / 10,
     };
   }

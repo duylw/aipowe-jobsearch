@@ -117,3 +117,23 @@ def test_search_latency_benchmark(solr_repo: SolrRepository):
     print("=" * 50)
 
     assert p95_latency < 35.0, f"p95 latency ({p95_latency:.2f}ms) must be under 35ms target"
+
+
+def test_multi_faceted_filters(solr_repo: SolrRepository):
+    """Verify multi-value filters (list or comma-separated OR queries) in Solr."""
+    res = solr_repo.search_jobs(
+        query="Engineer",
+        filters={
+            "location": ["Ho Chi Minh", "Ha Noi"],
+            "experience_level": "Senior, Lead",
+            "category": ["Software Engineering", "AI / Machine Learning"],
+            "min_salary": 1000,
+            "max_salary": 5000,
+        },
+        page=1,
+        page_size=10,
+    )
+    assert res["total"] >= 0
+    for doc in res.get("docs", []):
+        assert doc.get("location") in ["Ho Chi Minh", "Ha Noi"]
+        assert doc.get("experience_level") in ["Senior", "Lead"]

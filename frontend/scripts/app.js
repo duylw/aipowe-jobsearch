@@ -96,7 +96,7 @@ class App {
     try {
       if (isHybridMode && params.query) {
         // --- Execute AI Hybrid Search RRF ---
-        const { data, latencyMs } = await ApiClient.fetchHybridSearch({
+        const { data, latencyMs, cacheStatus } = await ApiClient.fetchHybridSearch({
           query: params.query,
           top_k: 20,
           candidate_limit: 100,
@@ -110,7 +110,7 @@ class App {
           data.results,
           data.total_candidates,
           latencyMs,
-          'HIT',
+          cacheStatus,
           true,
           null, // Hybrid search returns top ranked list
           null,

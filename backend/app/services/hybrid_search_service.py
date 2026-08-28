@@ -1,25 +1,29 @@
 from uuid import UUID
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple
 import numpy as np
 
 from app.repositories.solr_repository import SolrRepository
 from app.core.embeddings import EmbeddingClient, get_embedding_client
+from app.services.cache_service import CacheService
 from app.schemas.hybrid_search import HybridSearchRequest, HybridJobItem, HybridSearchResponse
 
 
 class HybridSearchService:
     """
-    Two-Stage Hybrid Search Service combining Solr BM25 Inverted Index
-    and Dense Vector Semantic Similarity via Reciprocal Rank Fusion (RRF k=60).
+    Two-Stage Hybrid Search Service combining Solr BM25 Inverted Index,
+    Dense Vector Semantic Similarity via Reciprocal Rank Fusion (RRF k=60),
+    and Redis Cache-Aside acceleration.
     """
 
     def __init__(
         self,
         solr_repository: SolrRepository,
         embedding_client: Optional[EmbeddingClient] = None,
+        cache_service: Optional[CacheService] = None,
     ):
         self.solr_repo = solr_repository
         self.embedder = embedding_client or get_embedding_client()
+        self.cache_service = cache_service
 
     @staticmethod
     def calculate_rrf_scores(
@@ -78,13 +82,27 @@ class HybridSearchService:
         )
         return sorted_results
 
-    def search_hybrid(self, request: HybridSearchRequest) -> HybridSearchResponse:
+    def search_hybrid(self, request: HybridSearchRequest) -> Tuple[HybridSearchResponse, str]:
         """
-        Executes Two-Stage Hybrid Search:
-        1. Candidate Retrieval: Fetch top N candidates from Solr BM25.
-        2. Semantic Re-ranking: Embed query and candidates, compute Cosine Similarity.
-        3. Rank Fusion: Combine rankings with RRF (k=60) and return top K items.
+        Executes Two-Stage Hybrid Search with Redis Cache-Aside:
+        1. Cache Check: Return cached response in < 2ms if hit.
+        2. Candidate Retrieval: Fetch top N candidates from Solr BM25.
+        3. Semantic Re-ranking: Embed query and candidates, compute Cosine Similarity.
+        4. Rank Fusion: Combine rankings with RRF (k=60) and return top K items.
+        5. Cache Write: Store results in Redis with 300s TTL.
         """
+        # --- Redis Cache-Aside Lookup ---
+        cache_key = (
+            f"search:hybrid:{self.cache_service.generate_search_key(request.model_dump())}"
+            if self.cache_service
+            else None
+        )
+
+        if self.cache_service and cache_key:
+            cached_data = self.cache_service.get(cache_key)
+            if cached_data:
+                return HybridSearchResponse.model_validate(cached_data), "HIT"
+
         # --- STAGE 1: Solr BM25 Candidate Retrieval ---
         solr_filters: Dict[str, Any] = {}
         if request.location:
@@ -122,13 +140,14 @@ class HybridSearchService:
             candidate_docs = fallback_res.get("docs", [])
 
         if not candidate_docs:
-            return HybridSearchResponse(
+            empty_response = HybridSearchResponse(
                 status="success",
                 query=request.query,
                 total_candidates=0,
                 count=0,
                 results=[],
             )
+            return empty_response, "MISS"
 
         # --- STAGE 2: Dense Vector Semantic Similarity ---
         # 1. Embed user query
@@ -194,10 +213,16 @@ class HybridSearchService:
                 )
             )
 
-        return HybridSearchResponse(
+        final_response = HybridSearchResponse(
             status="success",
             query=request.query,
             total_candidates=len(candidate_docs),
             count=len(results),
             results=results,
         )
+
+        # --- Cache Set in Redis ---
+        if self.cache_service and cache_key:
+            self.cache_service.set(cache_key, final_response.model_dump(), ttl=300)
+
+        return final_response, "MISS"

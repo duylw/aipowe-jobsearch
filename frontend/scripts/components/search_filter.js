@@ -5,12 +5,12 @@ export class SearchFilterController {
   constructor(onFilterChange) {
     this.onFilterChange = onFilterChange;
 
-    // State
+    // State (Multi-select support via Sets)
     this.isHybridMode = false;
     this.query = '';
-    this.selectedLocation = '';
-    this.selectedCategory = '';
-    this.selectedExperience = '';
+    this.selectedLocations = new Set();
+    this.selectedCategories = new Set();
+    this.selectedExperience = new Set();
     this.isRemote = null;
     this.minSalary = 0;
     this.sortBy = 'posted_at_desc';
@@ -207,12 +207,12 @@ export class SearchFilterController {
 
     // 1. Locations
     if (facets.locations && this.locationsContainer) {
-      this.renderFacetGroup(this.locationsContainer, facets.locations, 'location', this.selectedLocation);
+      this.renderFacetGroup(this.locationsContainer, facets.locations, 'location', this.selectedLocations);
     }
 
     // 2. Categories
     if (facets.categories && this.categoriesContainer) {
-      this.renderFacetGroup(this.categoriesContainer, facets.categories, 'category', this.selectedCategory);
+      this.renderFacetGroup(this.categoriesContainer, facets.categories, 'category', this.selectedCategories);
     }
 
     // 3. Experience Levels
@@ -221,12 +221,12 @@ export class SearchFilterController {
     }
   }
 
-  renderFacetGroup(container, dataObj, type, selectedVal) {
+  renderFacetGroup(container, dataObj, type, selectedSet) {
     const entries = Object.entries(dataObj).filter(([_, count]) => count > 0);
     if (entries.length === 0) return;
 
     container.innerHTML = entries.map(([name, count]) => {
-      const isChecked = (selectedVal === name);
+      const isChecked = selectedSet.has(name);
       return `
         <label class="filter-checkbox-label ${isChecked ? 'active' : ''}">
           <div class="checkbox-left">
@@ -238,34 +238,32 @@ export class SearchFilterController {
       `;
     }).join('');
 
-    // Attach click listeners with proper toggle (check / uncheck)
+    // Attach click listeners supporting multi-select (multiple checkboxes checked simultaneously)
     container.querySelectorAll(`input[data-facet-type="${type}"]`).forEach(input => {
-      input.addEventListener('change', (e) => {
+      input.addEventListener('change', () => {
         const val = input.value;
         const checked = input.checked;
+        const parentLabel = input.closest('.filter-checkbox-label');
 
         if (checked) {
-          if (type === 'location') this.selectedLocation = val;
-          else if (type === 'category') this.selectedCategory = val;
-          else if (type === 'experience') this.selectedExperience = val;
+          selectedSet.add(val);
+          if (parentLabel) parentLabel.classList.add('active');
         } else {
-          if (type === 'location' && this.selectedLocation === val) this.selectedLocation = '';
-          else if (type === 'category' && this.selectedCategory === val) this.selectedCategory = '';
-          else if (type === 'experience' && this.selectedExperience === val) this.selectedExperience = '';
+          selectedSet.delete(val);
+          if (parentLabel) parentLabel.classList.remove('active');
         }
 
         this.page = 1;
         this.notifyChange();
-        if (this.cacheFacetsData) this.updateFacets(this.cacheFacetsData);
       });
     });
   }
 
   resetAllFilters() {
     this.query = '';
-    this.selectedLocation = '';
-    this.selectedCategory = '';
-    this.selectedExperience = '';
+    this.selectedLocations.clear();
+    this.selectedCategories.clear();
+    this.selectedExperience.clear();
     this.isRemote = null;
     this.minSalary = 0;
     this.sortBy = 'posted_at_desc';
@@ -288,9 +286,9 @@ export class SearchFilterController {
   getFilterParams() {
     return {
       query: this.query || undefined,
-      location: this.selectedLocation || undefined,
-      category: this.selectedCategory || undefined,
-      experience_level: this.selectedExperience || undefined,
+      location: this.selectedLocations.size > 0 ? Array.from(this.selectedLocations).join(',') : undefined,
+      category: this.selectedCategories.size > 0 ? Array.from(this.selectedCategories).join(',') : undefined,
+      experience_level: this.selectedExperience.size > 0 ? Array.from(this.selectedExperience).join(',') : undefined,
       is_remote: this.isRemote,
       min_salary: this.minSalary > 0 ? this.minSalary : undefined,
       sort_by: this.sortBy,

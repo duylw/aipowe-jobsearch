@@ -50,15 +50,28 @@ class JobRepository(BaseRepository[JobListing]):
 
         # 1. Location filter (utilizes idx_jobs_location)
         if params.location:
-            query = query.filter(JobListing.location == params.location)
+            if "," in params.location:
+                locs = [x.strip() for x in params.location.split(",") if x.strip()]
+                query = query.filter(JobListing.location.in_(locs))
+            else:
+                query = query.filter(JobListing.location == params.location)
 
         # 2. Experience level filter (utilizes idx_jobs_experience)
         if params.experience_level:
-            query = query.filter(JobListing.experience_level == params.experience_level)
+            if "," in params.experience_level:
+                exps = [x.strip() for x in params.experience_level.split(",") if x.strip()]
+                query = query.filter(JobListing.experience_level.in_(exps))
+            else:
+                query = query.filter(JobListing.experience_level == params.experience_level)
 
         # 3. Category filter (utilizes idx_jobs_category_active)
         if params.category:
-            query = query.filter(JobListing.category.has(name=params.category))
+            if "," in params.category:
+                from app.models.category import Category
+                cats = [x.strip() for x in params.category.split(",") if x.strip()]
+                query = query.filter(JobListing.category.has(Category.name.in_(cats)))
+            else:
+                query = query.filter(JobListing.category.has(name=params.category))
 
         # 4. Remote filter
         if params.is_remote is not None:

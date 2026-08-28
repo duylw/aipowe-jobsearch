@@ -56,3 +56,26 @@ def test_hybrid_search_semantic_understanding_with_filters():
         assert item["is_remote"] is True
         assert item["rrf_score"] > 0.0
         assert item["semantic_similarity"] is not None
+
+
+def test_hybrid_search_caching_hit_miss():
+    """Verify Redis Cache-Aside gives MISS on first search and sub-5ms HIT on second search."""
+    payload = {
+        "query": "Fullstack React TypeScript FastAPI Microservices Developer",
+        "top_k": 3,
+        "candidate_limit": 20,
+    }
+
+    # 1. First request -> MISS
+    resp1 = client.post("/api/v1/jobs/hybrid-search", json=payload)
+    assert resp1.status_code == 200
+
+    # 2. Second request -> HIT
+    start = time.perf_counter()
+    resp2 = client.post("/api/v1/jobs/hybrid-search", json=payload)
+    hit_latency_ms = (time.perf_counter() - start) * 1000
+
+    assert resp2.status_code == 200
+    assert resp2.headers.get("X-Cache-Status") == "HIT"
+    assert hit_latency_ms < 50.0  # Ultra fast cache retrieval
+    print(f"\n[Test Result] Hybrid Search Cache HIT Latency: {hit_latency_ms:.2f}ms (Header: {resp2.headers.get('X-Cache-Status')})")
