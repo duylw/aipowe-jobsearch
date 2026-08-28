@@ -79,14 +79,14 @@ backend/
 
 ## 4. Các Bước Triển Khai Chi Tiết (Atomic Steps)
 
-- [ ] **Bước 3.1**: Viết `setup_solr_schema.py` gửi Schema API requests lên `http://localhost:8983/solr/job_listings/schema` để định nghĩa fields & copy fields.
-- [ ] **Bước 3.2**: Viết `app/core/solr.py` kết nối Solr bằng thư viện `pysolr` hoặc `httpx` với connection pooling.
-- [ ] **Bước 3.3**: Viết `scripts/solr/sync_pg_to_solr.py` đọc batch 1,000 jobs từ PostgreSQL và push vào Solr Inverted Index cho tới khi đạt đủ 50,000 docs.
-- [ ] **Bước 3.4**: Viết `app/repositories/solr_repository.py` hiện thực các hàm:
+- [x] **Bước 3.1**: Viết `setup_solr_schema.py` gửi Schema API requests lên `http://localhost:8983/solr/job_listings/schema` để định nghĩa fields & copy fields.
+- [x] **Bước 3.2**: Viết `app/core/solr.py` kết nối Solr bằng thư viện wrapper với eDisMax query builder.
+- [x] **Bước 3.3**: Viết `scripts/solr/sync_pg_to_solr.py` đọc batch 2,500 jobs từ PostgreSQL và push vào Solr Inverted Index đạt đủ 50,000 docs.
+- [x] **Bước 3.4**: Viết `app/repositories/solr_repository.py` hiện thực các hàm:
   - `search_jobs(query, filters, page, page_size)`
   - `get_facets(fields)`
   - `get_suggestions(prefix)`
-- [ ] **Bước 3.5**: Viết Unit & Integration Tests cho Solr.
+- [x] **Bước 3.5**: Viết Unit & Integration Tests cho Solr với benchmark p95 latency < 35ms.
 
 ---
 
