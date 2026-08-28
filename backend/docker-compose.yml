@@ -1,3 +1,5 @@
+name: job_aggregator
+
 services:
   postgres:
     image: postgres:16-alpine

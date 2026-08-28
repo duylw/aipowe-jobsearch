@@ -12,10 +12,10 @@ Tài liệu này lưu trữ trạng thái hiện tại, các quyết định ki�
 
 ## 1. Trạng Thái Hiện Tại (Current State Snapshot)
 
-- **Giai đoạn hiện tại:** Đã hoàn thành **Module 01: Infrastructure & Docker Multi-DB Stack**.
-- **Module đang thực hiện:** Chuẩn bị khởi chạy **Module 02: Database Schemas, Indexing & 50k Data Seeder**.
-- **Bước tiếp theo:** Khởi tạo backend với `uv`, xây dựng SQLAlchemy ORM models (PostgreSQL 3NF), MongoDB client và script sinh 50,000 bài đăng tuyển dụng thực tế.
-- **Tiến độ tổng quan:** 1/8 Modules hoàn thành (100% Healthchecks passed) | 8/8 Plans đã sẵn sàng.
+- **Giai đoạn hiện tại:** Đã hoàn thành **Module 02: Database Schemas, Indexing & 50k Data Seeder**.
+- **Module đang thực hiện:** Chuẩn bị khởi chạy **Module 03: Apache Solr Search Engine Core & Inverted Indexing**.
+- **Bước tiếp theo:** Cấu hình Managed Schema cho Solr Core `job_listings`, thiết lập analyzers, copy fields, faceted fields, và script đồng bộ 50,000 bài đăng từ PostgreSQL sang Solr.
+- **Tiến độ tổng quan:** 2/8 Modules hoàn thành (100% Tests Pass) | 8/8 Plans đã sẵn sàng.
 
 ---
 
@@ -24,8 +24,8 @@ Tài liệu này lưu trữ trạng thái hiện tại, các quyết định ki�
 | Module | Tên Module & Tài Liệu Kế Hoạch | Trạng Thái | Test Coverage | Ngày Dự Kiến |
 | :---: | :--- | :---: | :---: | :---: |
 | **01** | [01_infrastructure_docker.md](file:///d:/Projects/agentic-system/docs/plans/01_infrastructure_docker.md) - Docker Multi-DB Stack | 🟢 Done | Docker Healthchecks (4/4 Pass) | Ngày 1 |
-| **02** | [02_database_data_modeling.md](file:///d:/Projects/agentic-system/docs/plans/02_database_data_modeling.md) - Postgres 3NF, Mongo & 50k Seeder | 🟡 Ready to Start | Pytest DB Tests | Ngày 1 |
-| **03** | [03_solr_search_engine.md](file:///d:/Projects/agentic-system/docs/plans/03_solr_search_engine.md) - Apache Solr Core & Faceted Index | ⚪ Pending | Solr Query Tests | Ngày 2 |
+| **02** | [02_database_data_modeling.md](file:///d:/Projects/agentic-system/docs/plans/02_database_data_modeling.md) - Postgres 3NF, Mongo & 50k Seeder | 🟢 Done | Pytest DB Tests (4/4 Pass) | Ngày 1 |
+| **03** | [03_solr_search_engine.md](file:///d:/Projects/agentic-system/docs/plans/03_solr_search_engine.md) - Apache Solr Core & Faceted Index | 🟡 Ready to Start | Solr Query Tests | Ngày 2 |
 | **04** | [04_backend_mvc_api.md](file:///d:/Projects/agentic-system/docs/plans/04_backend_mvc_api.md) - FastAPI Layered MVC Architecture | ⚪ Pending | Pytest API Unit Tests | Ngày 1 - 2 |
 | **05** | [05_caching_and_ingestion.md](file:///d:/Projects/agentic-system/docs/plans/05_caching_and_ingestion.md) - Redis Cache-Aside & Ingestion Pipeline | ⚪ Pending | Cache & Worker Tests | Ngày 2 |
 | **06** | [06_ai_hybrid_search_matching.md](file:///d:/Projects/agentic-system/docs/plans/06_ai_hybrid_search_matching.md) - Hybrid Search (BM25+Vector RRF) & AI Match | ⚪ Pending | Precision & LLM Tests | Ngày 2 |

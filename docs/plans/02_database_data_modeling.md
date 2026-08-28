@@ -124,11 +124,11 @@ backend/
 
 ## 4. Các Bước Triển Khai Chi Tiết (Atomic Steps)
 
-- [ ] **Bước 2.1**: Cấu hình kết nối PostgreSQL (`database.py`) và MongoDB (`mongo.py`) trong `app/core/`.
-- [ ] **Bước 2.2**: Khởi tạo các SQLAlchemy Models (`Company`, `Category`, `Skill`, `JobListing`, `JobSkill`) với đầy đủ quan hệ Foreign Key, Check Constraints và Index declarations.
-- [ ] **Bước 2.3**: Viết script `mock_data_generator.py` sử dụng thư viện `Faker` tạo dữ liệu chuẩn format tech stack (Python, React, Solr, Docker, AI, etc.).
-- [ ] **Bước 2.4**: Viết script `seed_all.py` sử dụng `bulk_insert_mappings` / `bulk_save_objects` để chèn **50,000 records** vào PostgreSQL và MongoDB trong vòng dưới 30 giây.
-- [ ] **Bước 2.5**: Viết Unit & Integration Tests cho Model và Queries.
+- [x] **Bước 2.1**: Cấu hình kết nối PostgreSQL (`database.py`) và MongoDB (`mongo.py`) trong `app/core/`.
+- [x] **Bước 2.2**: Khởi tạo các SQLAlchemy Models (`Company`, `Category`, `Skill`, `JobListing`, `JobSkill`) với đầy đủ quan hệ Foreign Key, Check Constraints và Index declarations.
+- [x] **Bước 2.3**: Viết script `mock_data_generator.py` sử dụng thư viện `Faker` tạo dữ liệu chuẩn format tech stack (Python, React, Solr, Docker, AI, etc.).
+- [x] **Bước 2.4**: Viết script `seed_all.py` sử dụng `bulk_insert_mappings` / `bulk_save_objects` để chèn **50,000 records** vào PostgreSQL và MongoDB trong vòng dưới 30 giây.
+- [x] **Bước 2.5**: Viết Unit & Integration Tests cho Model và Queries.
 
 ---
 

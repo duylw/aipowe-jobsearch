@@ -14,7 +14,6 @@ agentic-system/
 ├── PROGRESS.md                              # Snapshot tiến độ & trạng thái dự án hiện tại
 ├── HOW_TO_USE_AI_PAIR_PROGRAMMER.md        # Cẩm nang quy trình tương tác với AI
 ├── PROJECT_IDEA_FULLSTACK_AI.md             # Đề bài, tầm nhìn dự án & mục tiêu CV
-├── docker-compose.yml                       # Hạ tầng Multi-DB (Postgres, Solr, Mongo, Redis)
 ├── docs/
 │   └── plans/                               # Kế hoạch triển khai chi tiết & Test plan từng module
 │       ├── 01_infrastructure_docker.md
@@ -25,7 +24,10 @@ agentic-system/
 │       ├── 06_ai_hybrid_search_matching.md
 │       ├── 07_frontend_web_ui.md
 │       └── 08_testing_ci_benchmarks.md
-├── backend/                                 # Toàn bộ mã nguồn Backend (FastAPI Layered MVC)
+├── backend/                                 # Toàn bộ mã nguồn Backend & Hạ tầng Multi-DB
+│   ├── docker-compose.yml                   # Hạ tầng Multi-DB (Postgres, Solr, Mongo, Redis)
+│   ├── .env.example                         # Biến môi trường mẫu
+│   ├── .env                                 # Cấu hình môi trường (Git ignored)
 │   ├── app/
 │   │   ├── core/                            # Cấu hình (config.py, database.py, security.py, redis.py, solr.py)
 │   │   ├── models/                          # Database ORM Models (SQLAlchemy & Mongo Schemas)
@@ -36,7 +38,10 @@ agentic-system/
 │   │   ├── workers/                         # Async Celery / Background Ingestion Pipeline
 │   │   └── utils/                           # Helper functions, logger, custom exceptions
 │   ├── tests/                               # Test Suite (Unit & Integration tests)
-│   ├── scripts/                             # Seeder scripts (50k records), Solr schema bootstrap
+│   ├── scripts/                             # Scripts: infra healthcheck, 50k seeder, inspect_db
+│   │   ├── infra/                           # check_services.py
+│   │   ├── seeders/                         # seed_all.py, mock_data_generator.py
+│   │   └── inspect_db.py                    # DB inspector CLI tool
 │   ├── Dockerfile
 │   ├── pyproject.toml                       # Quản lý dependencies & metadata qua uv
 │   └── uv.lock                              # Lock file xác định môi trường đồng nhất
